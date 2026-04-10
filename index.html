@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love In Sensation</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+        body { background-color: #000; height: 100vh; display: flex; justify-content: center; align-items: center; overflow-x: hidden; }
+
+        /* TAMPILAN 1: LANDING REDIRECT */
+        #landing-page {
+            background-color: #fff;
+            padding: 40px 30px;
+            border-radius: 12px;
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+            display: block;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .btn-watch {
+            background-color: #2d3436;
+            color: #fff;
+            border: none;
+            padding: 16px;
+            width: 100%;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status-text { color: #333; font-size: 14px; }
+
+        /* TAMPILAN 2: VIDEO PLAYER */
+        #video-page {
+            display: none; /* Sembunyi di awal */
+            width: 100%;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px;
+        }
+
+        video {
+            width: 100%;
+            max-width: 700px;
+            border-radius: 8px;
+            border: 1px solid #222;
+        }
+
+        .banner-box {
+            margin-top: 20px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="landing-page">
+        <button class="btn-watch" onclick="showVideo()">
+            <span>▶</span> WATCH VIDEO
+        </button>
+        <p class="status-text">Redirecting in <span id="timer">3</span> seconds...</p>
+    </div>
+
+    <div id="video-page">
+        <video id="mainVideo" controls>
+            <source src="https://cdn.videy.co/qvVPfxxr1.mp4" type="video/mp4">
+            Browser Anda tidak mendukung video.
+        </video>
+
+        <div class="banner-box">
+            <center>
+                <script type="text/javascript">
+                    atOptions = {
+                        'key' : '9124bcf4564df4faf6ef707be6401549',
+                        'format' : 'iframe',
+                        'height' : 50,
+                        'width' : 320,
+                        'params' : {}
+                    };
+                </script>
+                <script type="text/javascript" src="https://vowsavageskim.com/9124bcf4564df4faf6ef707be6401549/invoke.js"></script>
+            </center>
+        </div>
+    </div>
+
+    <script>
+        let seconds = 3;
+        let isRedirected = false;
+
+        // Fungsi Membuka Video
+        function showVideo() {
+            if (isRedirected) return;
+            isRedirected = true;
+
+            // Sembunyikan Landing, Munculkan Video
+            document.getElementById('landing-page').style.display = 'none';
+            document.getElementById('video-page').style.display = 'flex';
+            
+            // Putar Video Otomatis
+            const video = document.getElementById('mainVideo');
+            video.play().catch(e => console.log("Autoplay dicegah browser, user harus klik play."));
+        }
+
+        // Hitung Mundur Otomatis
+        const countdown = setInterval(() => {
+            if (!isRedirected) {
+                seconds--;
+                document.getElementById('timer').innerText = seconds;
+
+                if (seconds <= 0) {
+                    clearInterval(countdown);
+                    showVideo();
+                }
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
